@@ -16,6 +16,8 @@ mod contact;
 mod encoding;
 
 mod callback;
+#[cfg(feature = "deser-0_10")]
+mod deser_impls;
 mod discriminator;
 mod error;
 mod example;
