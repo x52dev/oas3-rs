@@ -11,6 +11,7 @@ use crate::Map;
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#response-object>.
 #[derive(Debug, Clone, Default, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 pub struct Response {
     /// A short description of the response.
     ///

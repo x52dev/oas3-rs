@@ -25,4 +25,5 @@ use crate::Map;
 /// contain a list of role names which are required for the execution, but are not otherwise defined
 /// or exchanged in-band.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 pub struct SecurityRequirement(pub Map<String, Vec<String>>);

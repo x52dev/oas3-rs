@@ -8,6 +8,7 @@ use crate::Map;
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#oauth-flows-object>.
 #[derive(Debug, Clone, Default, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(rename_all = "camelCase")]
 pub struct Flows {
     /// Configuration for the OAuth Implicit flow.
@@ -39,6 +40,7 @@ pub struct Flows {
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#oauth-flow-object>.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(rename_all = "camelCase")]
 pub struct ImplicitFlow {
     /// The authorization URL to be used for this flow.
@@ -71,6 +73,7 @@ pub struct ImplicitFlow {
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#oauth-flow-object>.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(rename_all = "camelCase")]
 pub struct PasswordFlow {
     /// The token URL to be used for this flow.
@@ -95,6 +98,7 @@ pub struct PasswordFlow {
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#oauth-flow-object>.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(rename_all = "camelCase")]
 pub struct ClientCredentialsFlow {
     /// The token URL to be used for this flow.
@@ -119,6 +123,7 @@ pub struct ClientCredentialsFlow {
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#oauth-flow-object>.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(rename_all = "camelCase")]
 pub struct AuthorizationCodeFlow {
     /// The authorization URL to be used for this flow.

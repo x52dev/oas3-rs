@@ -14,6 +14,7 @@ static RE_REF: Lazy<Regex> = Lazy::new(|| {
 
 /// Container for a type of OpenAPI object, or a reference to one.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(untagged)]
 pub enum ObjectOrReference<T> {
     /// Object reference.

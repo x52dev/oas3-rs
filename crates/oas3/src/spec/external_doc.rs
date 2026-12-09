@@ -8,6 +8,7 @@ use crate::Map;
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#external-documentation-object>.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 pub struct ExternalDoc {
     /// The URL for the target documentation.
     pub url: Url,
