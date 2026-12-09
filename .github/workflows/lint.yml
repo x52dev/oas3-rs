@@ -46,7 +46,7 @@ jobs:
         wait: rust
 
       - name: Install just, cargo-hack
-        uses: taiki-e/install-action@v2.90.3
+        uses: taiki-e/install-action@v2.90.8
         with:
           tool: just,cargo-hack
 
@@ -115,7 +115,7 @@ jobs:
           persist-credentials: false
 
       - name: Check GitHub Actions security
-        uses: zizmorcore/zizmor-action@v0.8.1
+        uses: zizmorcore/zizmor-action@v0.9.2
         with:
           advanced-security: false
           annotations: true
