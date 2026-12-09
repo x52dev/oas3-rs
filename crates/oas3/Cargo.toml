@@ -32,7 +32,7 @@ yaml-spec = ["dep:yaml_serde"]
 
 [dependencies]
 derive_more = { workspace = true, features = ["display", "error", "from"] }
-deser = { workspace = true, optional = true }
+deser = { workspace = true, features = ["derive"], optional = true }
 deser-serde = { workspace = true, optional = true }
 http = { workspace = true }
 indexmap = { workspace = true }

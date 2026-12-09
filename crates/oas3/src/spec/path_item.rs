@@ -11,6 +11,7 @@ use crate::Map;
 ///
 /// [ACL constraints]: https://spec.openapis.org/oas/v3.1.1#securityFiltering
 #[derive(Debug, Clone, Default, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 pub struct PathItem {
     /// An external definition of this path item.
     ///

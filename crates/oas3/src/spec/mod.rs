@@ -16,8 +16,6 @@ mod contact;
 mod encoding;
 
 mod callback;
-#[cfg(feature = "deser-0_10")]
-mod deser_impls;
 mod discriminator;
 mod error;
 mod example;
@@ -78,6 +76,7 @@ const OPENAPI_SUPPORTED_VERSION_RANGE: &str = "~3.1";
 
 /// A complete OpenAPI specification.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 pub struct Spec {
     /// This string MUST be the [semantic version number](https://semver.org/spec/v2.0.0.html)
     /// of the

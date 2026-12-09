@@ -15,6 +15,7 @@ use crate::{
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#components-object>.
 #[derive(Debug, Clone, Default, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 pub struct Components {
     /// An object to hold reusable [Schema Objects](Schema).
     #[serde(default, skip_serializing_if = "Map::is_empty")]
