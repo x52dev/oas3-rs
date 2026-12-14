@@ -14,15 +14,26 @@ rust-version = { workspace = true }
 all-features = true
 
 [package.metadata.cargo_check_external_types]
-allowed_external_types = ["http::*", "semver::*", "serde_core::*", "serde_json::*", "url::*", "yaml_serde::*"]
+allowed_external_types = [
+  "deser_core::*",
+  "http::*",
+  "semver::*",
+  "serde_core::*",
+  "serde_json::*",
+  "url::*",
+  "yaml_serde::*",
+]
 
 [features]
 default = ["preserve-order"]
+deser-0_10 = ["dep:deser", "dep:deser-serde"]
 preserve-order = ["serde_json/preserve_order"]
 yaml-spec = ["dep:yaml_serde"]
 
 [dependencies]
 derive_more = { workspace = true, features = ["display", "error", "from"] }
+deser = { workspace = true, features = ["derive"], optional = true }
+deser-serde = { workspace = true, optional = true }
 http = { workspace = true }
 indexmap = { workspace = true }
 log = { workspace = true }
@@ -36,6 +47,7 @@ yaml_serde = { workspace = true, optional = true }
 
 [dev-dependencies]
 assert_matches = { workspace = true }
+deser-json = { workspace = true }
 eyre = { workspace = true }
 indoc = { workspace = true }
 pretty_assertions = { workspace = true }

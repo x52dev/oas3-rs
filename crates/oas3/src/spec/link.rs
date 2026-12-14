@@ -22,6 +22,7 @@ use crate::Map;
 ///
 /// [runtime expression]: https://spec.openapis.org/oas/v3.1.1#runtime-expressions
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(untagged)]
 pub enum Link {
     /// A relative or absolute reference to an OAS operation.

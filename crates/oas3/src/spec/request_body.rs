@@ -7,6 +7,7 @@ use crate::Map;
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#request-body-object>.
 #[derive(Debug, Clone, Default, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 pub struct RequestBody {
     /// A brief description of the request body.
     ///
