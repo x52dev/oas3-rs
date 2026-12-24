@@ -29,6 +29,7 @@ pub enum Error {
 
 /// Single schema type.
 #[derive(Debug, Clone, Copy, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(rename_all = "snake_case")]
 pub enum Type {
     /// Boolean schema type.
@@ -55,6 +56,7 @@ pub enum Type {
 
 /// Set of schema types.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(untagged)]
 pub enum TypeSet {
     /// Single schema type specified.
@@ -110,6 +112,7 @@ impl TypeSet {
 /// [JSON Schema Core]: https://tools.ietf.org/html/draft-wright-json-schema-00
 /// [JSON Schema Validation]: https://tools.ietf.org/html/draft-wright-json-schema-validation-00
 #[derive(Debug, Clone, PartialEq, Default, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 pub struct ObjectSchema {
     // #########################################################################
     // Keywords for Applying Subschemas With Logic
@@ -564,6 +567,7 @@ impl ObjectSchema {
 ///
 /// See <https://json-schema.org/draft/2020-12/draft-bhutton-json-schema-01#name-boolean-json-schemas>.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(transparent)]
 pub struct BooleanSchema(pub bool);
 
@@ -571,6 +575,7 @@ pub struct BooleanSchema(pub bool);
 ///
 /// See <https://json-schema.org/draft/2020-12/draft-bhutton-json-schema-01#name-json-schema-documents>.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(untagged)]
 pub enum Schema {
     /// A boolean JSON schema.

@@ -7,6 +7,7 @@ use crate::Map;
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#server-object>.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 pub struct Server {
     /// A URL to the target host.
     ///
@@ -40,6 +41,7 @@ pub struct Server {
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#server-variable-object>.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 pub struct ServerVariable {
     /// The default value to use for substitution, and to send, if an alternate value is not
     /// supplied.

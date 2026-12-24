@@ -22,6 +22,7 @@ use crate::Map;
 /// [Parameter Object]: https://spec.openapis.org/oas/v3.1.1#parameter-object
 /// [`style`]: https://spec.openapis.org/oas/v3.1.1#parameterStyle
 #[derive(Debug, Clone, Default, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(rename_all = "camelCase")]
 pub struct Header {
     /// A brief description of the header.

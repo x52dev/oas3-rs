@@ -23,6 +23,7 @@ use crate::{
 ///
 /// [Path Item Object]: https://spec.openapis.org/oas/v3.1.1#path-item-object
 #[derive(Debug, Clone, Default, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(try_from = "CallbackSerde", into = "CallbackSerde")]
 pub struct Callback {
     /// Map of [Path Item Object]s that describe a set of requests that may be initiated by the API
