@@ -11,6 +11,7 @@ use crate::Map;
 ///
 /// [Operation Object]: https://spec.openapis.org/oas/v3.1.1#operation-object
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 pub struct Tag {
     /// The name of the tag.
     pub name: String,

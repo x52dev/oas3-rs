@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add the optional `deser-0_10` feature for serialization and deserialization of OpenAPI types.
+- Raise the minimum supported Rust version to 1.88.
+
 ## 0.22.0
 
 - Support boolean schemas in schema-bearing fields including `spec::Components::schemas`,

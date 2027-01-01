@@ -8,6 +8,7 @@ use crate::Map;
 
 /// Parameter location.
 #[derive(Debug, Clone, Copy, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(rename_all = "camelCase")]
 pub enum ParameterIn {
     /// Used together with [path templating], where the parameter value is actually part of the
@@ -36,6 +37,7 @@ pub enum ParameterIn {
 
 /// Parameter style.
 #[derive(Debug, Clone, Copy, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(rename_all = "camelCase")]
 pub enum ParameterStyle {
     /// Path-style parameters defined by [RFC 6570].
@@ -91,6 +93,7 @@ pub enum ParameterStyle {
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#parameter-object>.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(rename_all = "camelCase")]
 pub struct Parameter {
     /// The name of the parameter.

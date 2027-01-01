@@ -50,6 +50,7 @@ If a deterministic key-sorted map is needed, convert a [`Map`] into a
 
 ## Crate Features
 
+- `deser-0_10`: Enables serialization and deserialization of OpenAPI types with the `deser` crate.
 - `preserve-order`: Enabled by default. Enables `serde_json`'s
   `preserve_order` feature so JSON object order is preserved inside
   [`serde_json::Value`] values, including nested specification extension

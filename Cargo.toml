@@ -6,7 +6,7 @@ members = ["crates/*", "integration-tests"]
 repository = "https://github.com/x52dev/oas3-rs"
 license = "MIT"
 edition = "2021"
-rust-version = "1.87"
+rust-version = "1.88"
 
 [workspace.dependencies]
 assert_matches = "1"
@@ -14,6 +14,9 @@ bytes = "1.11"
 color-eyre = "0.6"
 colored = "3"
 derive_more = "2"
+deser = { version = "0.10", default-features = false }
+deser-json = "0.10"
+deser-serde = "0.10"
 dotenvy = "0.15"
 eyre = "0.6.12"
 futures-util = "0.3"

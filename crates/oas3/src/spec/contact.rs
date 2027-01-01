@@ -15,6 +15,7 @@ pub struct InvalidEmail;
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#contact-object>.
 #[derive(Debug, Clone, Default, PartialEq, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 pub struct Contact {
     /// Identifying name of the contact person/organization.
     #[serde(skip_serializing_if = "Option::is_none")]

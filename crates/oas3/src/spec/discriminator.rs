@@ -12,6 +12,7 @@ use crate::Map;
 ///
 /// See <https://spec.openapis.org/oas/v3.1.1#discriminator-object>.
 #[derive(Debug, Clone, PartialEq, Default, Deserialize, Serialize)]
+#[cfg_attr(feature = "deser-0_10", derive(deser::Serialize, deser::Deserialize), deser(as = deser_serde::Serde))]
 #[serde(rename_all = "camelCase")]
 pub struct Discriminator {
     /// Name of the property in the payload that will hold the discriminator value.
