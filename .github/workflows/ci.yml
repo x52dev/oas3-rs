@@ -40,7 +40,7 @@ jobs:
       - name: Install Rust (${{ matrix.toolchain.name }})
         id: rust
         background: true
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           toolchain: ${{ matrix.toolchain.version }}
           cache-key: ${{ hashFiles('flake.lock', 'flake.nix') }}
